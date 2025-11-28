@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Riya — Day 4 (Starry Night) 🌙</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#071428;--card:#0f2233;--accent:#7cc3ff;--muted:#9fb8d9}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:'Poppins',system-ui,Segoe UI,Roboto,Arial;background:radial-gradient(ellipse at top,#08162b 0%,var(--bg) 60%),linear-gradient(180deg,#071428,#021021);color:var(--muted);height:100vh;overflow:auto}
+
+    header{padding:36px 18px;text-align:center}
+    h1{color:var(--accent);font-size:2.4rem;margin:0}
+    p.lead{color:rgba(255,255,255,0.7);max-width:880px;margin:8px auto 0}
+
+    main{max-width:980px;margin:22px auto;padding:18px}
+    .card{background:linear-gradient(180deg,rgba(255,255,255,0.03),rgba(255,255,255,0.02));border-radius:14px;padding:18px;margin-bottom:18px;box-shadow:0 10px 30px rgba(0,0,0,.6);border:1px solid rgba(255,255,255,0.03)}
+
+    .stars{position:fixed;left:0;top:0;width:100%;height:100%;z-index:0;pointer-events:none;overflow:hidden}
+    .star{position:absolute;width:4px;height:4px;background:white;border-radius:50%;opacity:0.9;filter:blur(.3px)}
+
+    .grid{display:grid;grid-template-columns:1fr;gap:16px}
+    @media(min-width:900px){.grid{grid-template-columns:320px 1fr}}
+
+    .portrait{width:100%;max-width:320px;border-radius:12px;border:4px solid rgba(255,255,255,0.03);box-shadow:0 20px 60px rgba(10,20,30,.6)}
+
+    .controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+    .btn{background:var(--accent);color:#021026;border:none;padding:10px 14px;border-radius:10px;cursor:pointer;font-weight:700}
+    .ghost{background:transparent;border:1px solid rgba(124,195,255,0.12);color:var(--accent);padding:8px 12px;border-radius:10px}
+
+    .typeout{font-size:1rem;color:#e6f7ff;background:transparent;border:none;padding:8px 10px}
+
+    .modal{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%) scale(.96);background:#071a2a;padding:18px;border-radius:12px;box-shadow:0 30px 80px rgba(0,0,0,.8);z-index:999;display:none}
+    .modal.show{display:block;animation:pop .25s ease-out}
+    @keyframes pop{0%{transform:translate(-50%,-50%) scale(.96);opacity:0}100%{transform:translate(-50%,-50%) scale(1);opacity:1}}
+
+    .gallery{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+    .gallery img{width:160px;height:200px;object-fit:cover;border-radius:8px;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+
+    footer{padding:10px;text-align:center;color:rgba(255,255,255,0.6)}
+  </style>
+</head>
+<body>
+  <div class="stars" id="stars"></div>
+
+  <header>
+    <h1>Day 4 Riya 🌙</h1>
+    <p class="lead">BIRTHDAY IS COMING IN 4 DAYSS !!</p>
+  </header>
+
+  <main>
+    <div class="grid">
+      <div>
+        <div class="card center">
+          <img src="Snapchat-81915368.jpg" alt="Riya" class="portrait">
+          <div class="controls">
+            <button class="btn" id="openMsg">Open Private Message</button>
+            <button class="ghost" id="playSong">Play Song</button>
+            <button class="ghost" id="openDay5">Go Day 5</button>
+          </div>
+
+          <div style="margin-top:12px">
+            <input class="typeout" id="typeIn" placeholder="Type a short love note (press Enter to save)">
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="card">
+          <h3 style="margin-top:0;color:var(--accent)">Midnight Memory</h3>
+          <p style="color:rgba(255,255,255,0.75)">Okeyy, aur ek baat… tu jab efforts lagati hai na, chahe padhai ho, dance ho, ya ghar ki bakbak ho, sab dil se karti hai. Isliye main hamesha bolti hoon Riya, tu underestimate karti hai khud ko, par actual mein tu that girl hai jo jo soch le, woh kar deti hai. Thoda sa patience, thoda sa confidence, aur thoda sa attitude (jo waise bhi free mein milta hai tujhme 😭)  bas itna sa combo enough hai tujhe unbeatable banane ke liye. Aur haan, jab kabhi life messed up lag rahi ho, ya sab bahut loud ho jaaye na bas mujhe yaad kar lena. Main hoon na, tujhe silent mode pe wapas laane ke liye. Tu BEAUTIFUL HAIII, strong hai, smart hai, aur sabse important tu meri Riya hai aur tu kabhi akeli nahi pad sakti. ❤️✨</p>
+
+          <div id="memList" style="margin-top:12px;display:flex;flex-direction:column;gap:8px"></div>
+
+          <div style="margin-top:12px;display:flex;gap:8px">
+            <button class="btn" id="sparkBtn">Sparkles ✨</button>
+            <button class="ghost" id="confettiBtn">Confetti 🎉</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-top:0;color:var(--accent)">Audio & Photos</h3>
+          <p style="color:rgba(255,255,255,0.72)">Listen to the song and browse the little UGLY photo gallery below.</p>
+
+          <div style="margin-top:8px;text-align:center">
+            <audio id="dayAudio" controls preload="none">
+              <source src="taare-zameen-par-shankar-mahadevan-128-kbps_Q8j0qL55.mp3" type="audio/mpeg">
+              Your browser does not support the audio element.
+            </audio>
+          </div>
+
+          <div class="gallery" aria-hidden="false">
+            <img src="IMG-20221128-WA0027.jpg" alt="g1">
+            <img src="IMG_20191027_181109.jpg" alt="g2">
+            <img src="IMG_20200420_182733.jpg" alt="g3">
+            <img src="IMG_20200514_213859.jpg" alt="g4">
+            <img src="BHFK2164[1].JPG" alt="g5">
+            <img src="FIIX9861[1].JPG" alt="g6">
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>Quiet wishes ✨ — Day 4</footer>
+
+  <div class="modal" id="privateModal" role="dialog" aria-modal="true">
+    <h3 style="color:var(--accent);margin:0">Private message</h3>
+    <p style="color:var(--muted);margin-top:8px">This message is saved only on your device.</p>
+    <textarea id="privateText" style="width:100%;min-height:120px;border-radius:8px;padding:8px;margin-top:8px;background:#031824;color:#dff6ff;border:1px solid rgba(124,195,255,0.06)">Dear Riya, under these stars I wish you the warmest joy.</textarea>
+    <div style="margin-top:12px;text-align:center">
+      <button class="btn" id="savePrivate">Save</button>
+      <button class="ghost" id="closePrivate">Close</button>
+    </div>
+  </div>
+
+  <script>
+    // starfield generator
+    const starsWrap = document.getElementById('stars');
+    function createStar(){ const s=document.createElement('div'); s.className='star'; const x=Math.random()*100; const y=Math.random()*100; const size=Math.random()*2.8+0.6; s.style.left=x+'%'; s.style.top=y+'%'; s.style.opacity=0.4+Math.random()*0.8; s.style.width=size+'px'; s.style.height=size+'px'; starsWrap.appendChild(s); setTimeout(()=>s.remove(),25000); }
+    for(let i=0;i<120;i++){ setTimeout(createStar, i*80); }
+    setInterval(()=>{ for(let i=0;i<6;i++) createStar(); }, 2200);
+
+    // typing / memories
+    const typeIn = document.getElementById('typeIn');
+    const memList = document.getElementById('memList');
+    const savedMem = JSON.parse(localStorage.getItem('day4_mem') || '[]');
+    savedMem.forEach(addMem);
+    typeIn.addEventListener('keydown', (e)=>{ if(e.key === 'Enter'){ e.preventDefault(); const v=typeIn.value.trim(); if(!v) return; addMem(v); const arr = JSON.parse(localStorage.getItem('day4_mem')||'[]'); arr.unshift(v); localStorage.setItem('day4_mem', JSON.stringify(arr.slice(0,12))); typeIn.value=''; flash('Memory saved'); } });
+    function addMem(text){ const d=document.createElement('div'); d.style.padding='10px'; d.style.borderRadius='8px'; d.style.background='linear-gradient(90deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01))'; d.style.border='1px solid rgba(255,255,255,0.02)'; d.textContent = text; memList.prepend(d); }
+
+    // private modal
+    const privateModal = document.getElementById('privateModal');
+    document.getElementById('openMsg').addEventListener('click', ()=>{ privateModal.classList.add('show'); });
+    document.getElementById('closePrivate').addEventListener('click', ()=>{ privateModal.classList.remove('show'); });
+    document.getElementById('savePrivate').addEventListener('click', ()=>{ localStorage.setItem('day4_private', document.getElementById('privateText').value); flash('Saved locally'); privateModal.classList.remove('show'); });
+
+    // play song
+    const playSong = document.getElementById('playSong');
+    const audio = document.getElementById('dayAudio');
+    playSong.addEventListener('click', ()=>{ if(audio.paused) { audio.play(); playSong.textContent='Pause Song'; } else { audio.pause(); playSong.textContent='Play Song'; } });
+
+    // sparkles and confetti
+    document.getElementById('sparkBtn').addEventListener('click', ()=>{ for(let i=0;i<18;i++) setTimeout(()=>spawnSparkle(), i*60); });
+    document.getElementById('confettiBtn').addEventListener('click', ()=>spawnConfetti(60));
+    function spawnSparkle(){ const el = document.createElement('div'); el.textContent='✨'; el.style.position='fixed'; el.style.left=(Math.random()*90)+'vw'; el.style.top='-10vh'; el.style.fontSize=(8+Math.random()*24)+'px'; el.style.zIndex=999; document.body.appendChild(el); const dur=2600+Math.random()*2400; el.animate([{transform:'translateY(0)',opacity:1},{transform:`translateY(${window.innerHeight+120}px)`,opacity:0}],{duration:dur,easing:'ease-out'}); setTimeout(()=>el.remove(),dur+50); }
+    function spawnConfetti(amount=40){ for(let i=0;i<amount;i++){ setTimeout(()=>{ const e=document.createElement('div'); e.textContent = ['✨','🌟','💫'][Math.floor(Math.random()*3)]; e.style.position='fixed'; e.style.left=(Math.random()*90)+'vw'; e.style.top='-10vh'; e.style.fontSize=(12+Math.random()*28)+'px'; e.style.zIndex=999; document.body.appendChild(e); const dur = 3000+Math.random()*2400; e.animate([{transform:'translateY(0)',opacity:1},{transform:`translateY(${window.innerHeight+120}px)`,opacity:0}],{duration:dur,easing:'ease-out'}); setTimeout(()=>e.remove(),dur+50); }, i*20); } }
+
+    // keyboard shortcuts (s for sparkles, c for confetti, Escape to close modals)
+    document.addEventListener('keydown', (e)=>{ if(e.key==='s' || e.key==='S'){ document.getElementById('sparkBtn').click(); } if(e.key==='c' || e.key==='C'){ spawnConfetti(60); } if(e.key==='Escape'){ document.querySelectorAll('.modal.show').forEach(m=>m.classList.remove('show')); } });
+
+    // small flash helper
+    function flash(t){ const n=document.createElement('div'); n.textContent=t; n.style.position='fixed'; n.style.right='18px'; n.style.bottom='18px'; n.style.background='rgba(0,0,0,0.6)'; n.style.color='white'; n.style.padding='8px 12px'; n.style.borderRadius='10px'; n.style.zIndex=999; document.body.appendChild(n); setTimeout(()=>n.remove(),1500); }
+
+    // open day5
+    document.getElementById('openDay5').addEventListener('click', ()=>window.open('day5.html','_blank'));
+
+    // load private message if exists
+    const priv = localStorage.getItem('day4_private'); if(priv) document.getElementById('privateText').value = priv;
+  </script>
+</body>
+</html>
